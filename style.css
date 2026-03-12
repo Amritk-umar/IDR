@@ -1,0 +1,460 @@
+/* --- 1. Variables & Root --- */
+:root {
+    --primary-orange: #FF5722;
+    --deep-black: #0F0F0F;
+    /* Premium softer black */
+    --soft-white: #FCFCFC;
+    /* Premium off-white */
+    --light-gray: #f9f9f9;
+    --border-color: #eeeeee;
+    --accent-gray: #F4F4F4;
+    /* Ultra-smooth transition curve */
+    --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- 2. Global Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--deep-black);
+    background-color: var(--soft-white);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--off-white);
+    /* Subtle Grid Pattern */
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    /* Size of the grid squares */
+}
+
+/* Add a radial mask so the grid fades out at the edges for a "clean" look */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 20%, var(--off-white) 80%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* --- 3. Sticky Navigation --- */
+.sticky-nav {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 10%;
+    
+    /* The "Blur" Secret: semi-transparent background + backdrop-filter */
+    background: rgba(255, 255, 255, 0.75); 
+    backdrop-filter: blur(12px); 
+    -webkit-backdrop-filter: blur(12px); /* For Safari support */
+    
+    z-index: 1000; /* Stays on top of all content */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Subtle border-bottom for definition */
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 3rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--deep-black);
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    position: relative;
+    transition: var(--transition);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary-orange);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: var(--primary-orange);
+}
+
+
+
+/* --- 4. Hero Section --- */
+.hero-section {
+    height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at top right, #fff5f2, #ffffff);
+    padding: 0 10%;
+}
+
+.hero-section h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem); /* Responsive sizing */
+    font-weight: 800; /* Extra bold for authority */
+    line-height: 1.1; /* Tighter line height for a punchy look */
+    letter-spacing: -1.5px; /* Modern "Enterprise" tracking */
+    margin-bottom: 1.5rem;
+    color: var(--deep-black);
+}
+
+.hero-section p {
+    font-size: 1.25rem;
+    line-height: 1.5;
+    max-width: 700px; /* Prevents text from stretching too wide */
+    margin: 0 auto 2.5rem;
+    color: #444;
+}
+
+/* --- 5. Content Sections & Reveal Animation --- */
+section,
+.content-section {
+    padding: 100px 10%;
+}
+
+.container {
+    max-width: 850px; /* Optimized line length */
+    margin: 0 auto;   /* Centers the block */
+    padding: 0 20px;  /* Prevents text touching edges on mobile */
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Add breathing room between paragraphs */
+#about p {
+    font-size: 1.15rem;
+    line-height: 1.7; /* Increased for better legibility */
+    margin-bottom: 1.5rem;
+    color: #333; /* Accessible contrast against white background */
+}
+
+/* Bold text color specifically for IDR orange */
+#about strong {
+    color: var(--primary-orange);
+    font-weight: 600;
+}
+
+/* Alternating Background for Community Section */
+#community {
+    background-color: #f9f9f9; /* Subtle gray break */
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+/* Center text in these specific sections for better hierarchy */
+#about, #community {
+    text-align: center;
+}
+
+.section-title,
+.content-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+    position: relative;
+}
+
+.section-title::after,
+.content-section h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background: var(--primary-orange);
+    margin-top: 10px;
+}
+
+.gray-bg {
+    background-color: var(--light-gray);
+}
+
+/* Scroll Reveal Logic */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- 6. Service Pillars Grid --- */
+.pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card {
+    background: white;
+    padding: 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    transition: var(--transition);
+}
+
+.card h3 {
+    margin-bottom: 1rem;
+    color: var(--primary-orange);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-orange);
+    box-shadow: 0 30px 60px rgba(255, 87, 34, 0.15);
+    /* Orange glow effect */
+}
+
+/* --- 7. Interactive Pipeline --- */
+.pipeline-section {
+    padding: 6rem 10%;
+    text-align: center;
+    background-color: #0F0F0F;
+    color: white;
+}
+
+.pipeline-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 3rem;
+    gap: 10px;
+}
+
+.step {
+    flex: 1;
+    text-align: center;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: default;
+}
+
+.circle {
+    width: 65px;
+    height: 65px;
+    background: var(--deep-black);
+    color: white;
+    border: 3px solid var(--primary-orange);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    transition: var(--transition);
+    margin: 0 auto 1.5rem;
+}
+
+.step:hover .circle {
+    background: var(--primary-orange); /* Changes to orange  */
+    border-color: rgba(255, 87, 34, 0.3);
+    box-shadow: 0 0 20px rgba(255, 87, 34, 0.6); /* The "Glow" effect */
+    
+}
+
+.step h4 {
+    transition: color 0.3s ease;
+}
+
+.step:hover h4 {
+    color: var(--primary-orange);
+}
+
+.line {
+    flex: 1;
+    height: 2px;
+    background: #e0e0e0;
+    margin-bottom: 4.5rem;
+    /* Adjusted for alignment */
+    opacity: 0.5;
+}
+
+/* --- 8. Contact Form & Buttons --- */
+.contact-section {
+    padding: 100px 10%;
+    display: flex;
+    justify-content: center;
+    background: transparent; /* Centers the form on the page */
+}
+
+.contact-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05); /* Soft shadow for depth */
+}
+
+.contact-section h2 {
+    margin-bottom: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.form-subtext {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+/* Input Group Styling */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+#contact-form input, 
+#contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 2px solid #f0f0f0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #fafafa;
+}
+
+/* The satisfying focus state */
+#contact-form input:focus, 
+#contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-orange);
+    background-color: white;
+    box-shadow: 0 0 10px rgba(255, 87, 34, 0.1);
+}
+
+.cta-btn {
+    width: 100%; /* Or keep it auto for a more minimalist look */
+    padding: 16px 32px;
+    background-color: var(--primary-orange);
+    color: white;
+    border: none;
+    border-radius: 50px; /* Pill shape */
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Refined Pill Button */
+.contact-section .cta-btn {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 12px; /* Matching the input radius for consistency */
+}
+
+.cta-btn:hover {
+    background-color: var(--deep-black);
+    transform: translateY(-3px); /* Lifts up on hover */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* --- 9. Footer --- */
+.footer {
+    padding: 4rem 10%;
+    background: var(--deep-black);
+    color: rgba(255, 255, 255, 0.5);
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.logo-icon {
+    display: none;
+}
+
+/* --- 10. Mobile Responsiveness --- */
+@media (max-width: 768px) {
+
+    section,
+    .content-section {
+        padding: 80px 5%;
+    }
+
+    .sticky-nav {
+        padding: 1rem 5%;
+    }
+
+    .nav-links {
+        display: none;
+        /* Consider adding a hamburger menu here */
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+
+    .pipeline-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    logo-full {
+        display: none;
+    }
+
+    /* Show the compact icon-only version */
+    .logo-icon {
+        display: block;
+    }
+
+    .sticky-nav {
+        padding: 0.8rem 5%;
+    }
+
+    .line {
+        width: 2px;
+        height: 50px;
+        margin: 0 auto;
+    }
+}
